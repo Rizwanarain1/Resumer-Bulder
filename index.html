@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT & Software Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- html2pdf for PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h2 class="logo">Resume<span>Pro</span></h2>
+  
+      <!-- Hamburger Button -->
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+  
+      <!-- Nav Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Builder</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  
+    <div class="nav-right">
+      <button type="button" id="download-btn" class="btn primary">⬇ Download PDF</button>
+    </div>
+  </nav>
+  
+
+  <main class="container">
+    <!-- Form -->
+    <section class="form-column">
+      <form id="resume-form">
+        <!-- Basic Info -->
+        <div class="row">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Ali Khan" />
+          </div>
+          <div class="field">
+            <label>Job Title</label>
+            <input type="text" id="title" placeholder="Frontend Developer" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" id="phone" placeholder="+92 300 0000000" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Karachi, Pakistan" />
+          </div>
+          <div class="field">
+            <label>LinkedIn / GitHub</label>
+            <input type="text" id="links" placeholder="linkedin.com/in/you or github.com/you" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Profile Photo</label>
+          <input type="file" id="photo" accept="image/*">
+        </div>
+
+        <!-- Summary -->
+        <div class="field">
+          <label>Professional Summary</label>
+          <textarea id="summary" rows="4" placeholder="Short summary about your skills and experience"></textarea>
+        </div>
+
+        <!-- Skills -->
+        <div class="field">
+          <label>Skills</label>
+          <div class="skills-options">
+            <label><input type="checkbox" value="HTML"> HTML</label>
+            <label><input type="checkbox" value="CSS"> CSS</label>
+            <label><input type="checkbox" value="JavaScript"> JavaScript</label>
+            <label><input type="checkbox" value="React"> React</label>
+            <label><input type="checkbox" value="Node.js"> Node.js</label>
+            <label><input type="checkbox" value="SQL"> SQL</label>
+            <label><input type="checkbox" value="Python"> Python</label>
+            <label><input type="checkbox" value="Java"> Java</label>
+            <label><input type="checkbox" value="Word Press"> Word Press</label>
+            <label><input type="checkbox" value="C++">C++</label>
+          </div>
+          <input type="text" id="custom-skill" placeholder="Add custom skill & press Enter">
+        </div>
+
+        <!-- Experience -->
+        <div class="field">
+          <label>Experience</label>
+          <div id="experience-container"></div>
+          <button type="button" id="add-experience" class="btn small">+ Add Experience</button>
+        </div>
+
+        <!-- Education -->
+        <div class="field">
+          <label>Education</label>
+          <div id="education-container"></div>
+          <button type="button" id="add-education" class="btn small">+ Add Education</button>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="reset-btn" class="btn danger">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Preview -->
+    <section class="preview-column">
+      <div class="field">
+        <label>Select Template</label>
+        <select id="template-select">
+          <option value="template-classic">Classic</option>
+          <option value="template-modern">Modern</option>
+          <option value="template-minimal">Minimal</option>
+          <option value="template-elegant">Elegant</option>
+          <option value="template-creative">Creative</option>
+          <option value="template-corporate">Corporate</option>
+          <option value="template-tech">Tech</option>
+          <option value="template-gradient">Gradient</option>
+          <option value="template-simple">Simple</option>
+          <option value="template-darkgold">Dark Gold</option>
+        </select>
+      </div>
+      
+      <div id="resume-preview" class="resume-card template-classic" contenteditable="false">
+        <div class="resume-header">
+          <div class="photo-wrap"><img id="preview-photo" src="" alt="" /></div>
+          <div class="head-info">
+            <h2 id="preview-name">Your Name</h2>
+            <p id="preview-title">Job Title</p>
+            <p class="contact" id="preview-contact">Email · Phone · Location</p>
+            <p class="links" id="preview-links"></p>
+          </div>
+        </div>
+        <hr />
+        <section>
+          <h3>Professional Summary</h3>
+          <p id="preview-summary">Short summary displays here.</p>
+        </section>
+        <section>
+          <h3>Skills</h3>
+          <ul id="preview-skills"></ul>
+        </section>
+        <section>
+          <h3>Experience</h3>
+          <div id="preview-experience"></div>
+        </section>
+        <section>
+          <h3>Education</h3>
+          <div id="preview-education"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 ResumePro — All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
